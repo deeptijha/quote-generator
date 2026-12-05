@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #121212; 
+  color: #ffffff;            
+  min-height: 100vh;         /* full screen height */
+  display: flex;             /* Flexbox layout */
+  justify-content: center;   /* Horizontally in middle */
+  align-items: center;       /* Vertically in middle */
+  padding: 16px;             /* spacing in small screen for sides */
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.container {
+  background-color: #1e1e1e; 
+  padding: 24px;             /* padding (inside)  */
+  border-radius: 12px;       
+  max-width: 600px;        
+  width: 100%;               /* full width for small screen */
+  text-align: center;        
+}
+#quote {
+  font-size: 24px;          
+  font-style: italic;       
+  line-height: 1.5;         /* space between lines */
+  color: #ffffff;
+}
+
+/* To add  "" (double quotes) in Quote */
+#quote::before {
+  content: "“";
+}
+
+#quote::after {
+  content: "”";
+}
+
+#author {
+  font-size: 16px;          
+  color: #aaaaaa;           
+  margin-top: 16px;        
+}
+
+/* To add (-) dash before author name */
+#author::before {
+  content: "— ";
+}
+button {
+  background-color: #007bff;        
+  color: #ffffff;                  
+  border: none;                     
+  padding: 10px 24px;           
+  border-radius: 8px;               
+  font-size: 16px;
+  font-weight: 600;                 
+  cursor: pointer;                  
+  margin-top: 24px;               
+  transition: background-color 0.2s ease; 
+}
+
+button:hover:not(:disabled) {
+  background-color: #0056b3;        
+}
+
+button:disabled {
+  background-color: #555555;    
+  color: #cccccc;                  
+  cursor: not-allowed;              /* Not-allowed cursor */
+}
+
+/* When quote is empty don't show "" */
+#quote:empty::before,
+#quote:empty::after {
+  content: none;
+}
+
+#message {
+  margin-top: 16px;
+}
+
+.error{
+  color:red;
+  font-weight: bold;
+}
